@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -64 128 128" width="512" height="512">
+  <title>Quantum Chaos and Control - logo</title>
+  <style>
+    .halo { fill: none; stroke: #ffffff; stroke-linecap: round; }
+    .ink  { fill: none; stroke: #3a3a3a; stroke-linecap: round; }
+  </style>
+  <rect x="-64" y="-64" width="128" height="128" fill="#ffffff"/>
+  <circle r="55.42" fill="#645e9d"/>
+  <path d="M2.14 -55.38 L1.91 -49.39 C-6.55 -46.99 -21.1 -38.28 -18.02 -16.8 C-15.53 0.59 12.77 -6.38 9.93 23.27 C8.4 39.33 -5.41 46.53 -14.86 47.14 L-16.67 52.86 A55.42 55.42 0 0 1 2.14 -55.38 Z" fill="#b8b8b8"/>
+  <g>
+    <circle r="55.42" class="halo" stroke-width="8.95"/>
+    <circle r="55.42" class="ink" stroke-width="7.75"/>
+    <path d="M30.24 -36.91 C26.25 -41.38 23.91 -50.41 6.12 -50.12 C0.13 -50.02 -21.73 -42.66 -18.02 -16.8 C-15.53 0.59 12.77 -6.38 9.93 23.27 C8.2 41.41 -9.18 48.25 -18.28 47.04 C-29.47 45.56 -32.13 41.54 -39.34 32.47" class="halo" stroke-width="6.65"/>
+    <path d="M30.24 -36.91 C26.25 -41.38 23.91 -50.41 6.12 -50.12 C0.13 -50.02 -21.73 -42.66 -18.02 -16.8 C-15.53 0.59 12.77 -6.38 9.93 23.27 C8.2 41.41 -9.18 48.25 -18.28 47.04 C-29.47 45.56 -32.13 41.54 -39.34 32.47" class="ink" stroke-width="5.45"/>
+    <path d="M-21.46 -5 L13.74 3.03" class="halo" stroke-width="6.48"/>
+    <path d="M-21.46 -5 L13.74 3.03" class="ink" stroke-width="5.28"/>
+    <path d="M29.9 33.39 L46.15 51.11" class="halo" stroke-width="9.02"/>
+    <path d="M29.9 33.39 L46.15 51.11" class="ink" stroke-width="7.82"/>
+  </g>
+</svg>

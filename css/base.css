@@ -29,6 +29,15 @@
 @font-face{font-family:"Roboto";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/roboto-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Roboto";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/roboto-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Roboto";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/roboto-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* tipografías de las siglas de grupos (las de sus logos o sitios originales; OFL, alojadas acá, salvo "LIAF", la
+   tipografía propia del logo del LIAF, que solo tiene esas letras) */
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Mono";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/space-mono-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"LIAF";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/liaf-display.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/montserrat-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/montserrat-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/source-sans-3-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/source-sans-3-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
   --bg:#fff; --fg:#1d2430; --muted:#5b6575; --line:#dfe3ea; --soft:#f4f6f9;
   --accent:#1f5fa8; --accent-fg:#fff;
@@ -159,8 +168,33 @@ details summary{cursor:pointer;list-style:none}.inline{display:inline;margin:0}d
 .cards.gcards>.card{flex:0 0 100%}
 @media(min-width:620px){.cards.gcards>.card{flex-basis:calc((100% - 16px)/2)}}
 @media(min-width:940px){.cards.gcards>.card{flex-basis:calc((100% - 32px)/3)}}
-.card-logo{margin:0 0 .4em}.card-logo img{display:block;height:40px;width:auto;max-width:100%}
+/* sigla del grupo con la tipografía de su logo o sitio original (macro gsig). Todas las siglas se ven con la misma
+   altura de mayúsculas, --cap (la fija quien la contiene); --capr = alto de mayúsculas / cuerpo de cada tipografía. */
+.gsig{display:inline-block;white-space:nowrap;line-height:1;color:var(--gct,var(--gc));font-size:calc(var(--cap,.7em) / var(--capr,.7));--capr:.7}
+.gsig.g-qufiba{font-family:"Space Mono",var(--font);font-weight:700}
+.gsig.g-qufiphi{font-family:"Montserrat",var(--font);font-weight:400;letter-spacing:.01em}
+.gsig.g-caos{font-family:"Source Sans 3",var(--font);font-weight:600;--capr:.654}
+.gsig.g-liaf{font-family:"LIAF","Space Mono",var(--font);font-weight:700}
+.gsig.g-optica{font-family:"Montserrat",var(--font);font-weight:700}
+/* marca de la portada (macro gmark): logo con la sigla (card_logo) o símbolo (card_symbol) + sigla en texto.
+   --ir = alto de las letras / alto de la imagen, medido en cada logo, para que su sigla tenga el mismo --cap. */
+.gmark{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap}
+.gmark .gm-logo{display:block;height:calc(var(--cap) / var(--ir,1));width:auto;max-width:100%}
+.gmark .gm-symbol{display:block;height:calc(var(--cap) * 1.5);width:auto}
+.gmark.g-liaf{--ir:.985}.gmark.g-optica{--ir:.497}.gmark.g-qufiba{--ir:.746}.gmark.g-qufiba .gm-logo{position:relative;top:calc(var(--cap) * .07)}   /* baja su línea de base a la de las demás */
+/* tarjeta de grupo en la portada: arriba solo la marca (franja de alto fijo, la misma en todas), abajo nombre y lema */
+.gcard .gcard-mark{--cap:27px;display:flex;align-items:center;height:calc(var(--cap) * 1.6);margin:0 0 .5em;font-size:1rem;line-height:1}
+.gcard .gname{margin:0 0 .25em;color:var(--fg);font:700 1rem/1.35 var(--font)}
+.gcard .gname+p{margin-top:0}
+/* research.html: sigla en vertical, de abajo hacia arriba, a la izquierda de la barra de color de cada grupo */
+.group-row.with-vsig{--cap:15px;display:grid;grid-template-columns:calc(var(--cap) * 2.1) 1fr;align-items:stretch;padding:0;border:0;background:none;box-shadow:none}
+.group-row .grow-body{display:block;padding:20px 22px;border:1px solid var(--line);border-left:6px solid var(--gc);border-radius:var(--radius);background:var(--card-bg,#fff);transition:box-shadow .15s;min-width:0}
+.group-row.with-vsig:hover{box-shadow:none}.group-row.with-vsig:hover .grow-body{box-shadow:0 6px 18px rgba(0,0,0,.09)}
+.gvsig{display:flex;flex-direction:column;align-items:center;padding:23px 6px 0 0}
+.gvsig .gsig{writing-mode:vertical-rl;transform:rotate(180deg)}
+@media(min-width:620px){.group-row.with-vsig{--cap:19px}.gvsig{padding-right:10px}}
 .group-logo img{display:block;height:auto;width:min(380px,100%)}
+.group-logo.with-name{display:flex;align-items:center;gap:.45em}.group-logo.with-name img{width:auto;height:1.9em;flex:none}
 
 /* selector EN/ES: botón partido; el idioma actual relleno */
 .lang-toggle{display:inline-flex;flex:none;border:2px solid var(--accent);border-radius:var(--radius);overflow:hidden;font-size:.78rem;font-weight:700;letter-spacing:.04em;order:2;margin-left:auto}
@@ -193,6 +227,8 @@ details summary{cursor:pointer;list-style:none}.inline{display:inline;margin:0}d
 .tl-entry .tl-date{margin:0;font-weight:700;color:var(--gct,var(--gc,var(--accent)));font-variant-numeric:tabular-nums}
 .tl-entry h2{margin:.1em 0 .4em;font-size:1.3rem}.tl-milestone h2{font-size:1.1rem;font-weight:600}
 .tl-link{margin:-.3em 0 1em;font-weight:600}
+.timeline-inline{margin:.8em 0 .4em}.timeline-inline .tl-entry{padding-bottom:16px}.timeline-inline .tl-entry:last-child{padding-bottom:2px}
+.timeline-inline{padding-left:16px}.timeline-inline .tl-entry::before{top:5px;left:-25px}.tl-title{margin:.05em 0 .15em;font-weight:600}.timeline-inline .prose p{margin:.2em 0 .5em}
 .timeline .gallery{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.timeline .gallery img{height:auto;object-fit:contain;background:var(--soft)}
 
 /* pestañas (Publications) */
