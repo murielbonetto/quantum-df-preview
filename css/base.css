@@ -81,7 +81,7 @@ h1{font-size:clamp(2rem,5vw,3.1rem)} h2{font-size:1.75rem;margin-top:1.6em} h3{f
 }
 
 /* hero / cabeceras */
-.banner{margin:0;background:var(--soft)}.banner img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:center 35%}
+.banner{margin:0;background:var(--soft)}.banner img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:center top}
 .hero{padding:56px 0 40px;background:var(--hero-bg,var(--soft));border-bottom:1px solid var(--line)}
 .hero .lead{max-width:760px;font-size:1.15rem;color:var(--muted)}
 .pagehead{padding:34px 0 14px;border-bottom:1px solid var(--line);background:var(--ph-bg,transparent);border-top:4px solid var(--gc,transparent)}
@@ -117,7 +117,9 @@ details summary{cursor:pointer;list-style:none}.inline{display:inline;margin:0}d
 .research-group{margin:34px 0;padding-top:6px;border-top:4px solid var(--gc)}
 .research-group>h2{margin-top:.4em}.research-group h2 a{text-decoration:none;color:var(--gct,var(--gc))}
 .gtagline{color:var(--muted);margin-top:-.2em}
-.topic{margin:18px 0 26px}.topic .topic{margin-left:18px;padding-left:16px;border-left:3px solid var(--line)}
+/* subtemas con sangría; la barra gris al costado solo en los temas que llevan a otra página (cronologías, páginas aparte) */
+.topic{margin:18px 0 26px}.topic .topic{margin-left:18px;padding-left:19px;display:flow-root}   /* flow-root: no baja hasta el final de la figura del tema padre */
+.topic.outlink{padding-left:16px;border-left:3px solid var(--line)}
 .topic-figs{float:right;width:min(38%,300px);margin:0 0 10px 18px}
 .topic-fig{margin:0 0 12px}.topic-fig img{border-radius:var(--radius);display:block;width:100%;height:auto}
 .topic-fig figcaption{font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.35}
@@ -143,6 +145,7 @@ details summary{cursor:pointer;list-style:none}.inline{display:inline;margin:0}d
 /* pie */
 .site-footer{margin-top:40px;background:var(--fbg,var(--soft));border-top:1px solid var(--line);padding:30px 0 20px;font-size:.9rem;color:var(--muted)}
 .foot-grid{display:grid;gap:22px;padding-bottom:14px}@media(min-width:820px){.foot-grid{grid-template-columns:2fr 1fr 1fr}}
+.foot-logo{display:inline-block;margin:6px 0 14px}.foot-logo img{display:block;width:228px;height:auto;max-width:100%}
 .site-footer strong{color:var(--fg)}.site-footer p{margin:.3em 0}
 @media print{.site-header,.site-footer,.filters{display:none}}
 .pinfo{min-width:0;overflow-wrap:anywhere}
@@ -227,8 +230,7 @@ details summary{cursor:pointer;list-style:none}.inline{display:inline;margin:0}d
 .tl-entry .tl-date{margin:0;font-weight:700;color:var(--gct,var(--gc,var(--accent)));font-variant-numeric:tabular-nums}
 .tl-entry h2{margin:.1em 0 .4em;font-size:1.3rem}.tl-milestone h2{font-size:1.1rem;font-weight:600}
 .tl-link{margin:-.3em 0 1em;font-weight:600}
-.timeline-inline{margin:.8em 0 .4em}.timeline-inline .tl-entry{padding-bottom:16px}.timeline-inline .tl-entry:last-child{padding-bottom:2px}
-.timeline-inline{padding-left:16px}.timeline-inline .tl-entry::before{top:5px;left:-25px}.tl-title{margin:.05em 0 .15em;font-weight:600}.timeline-inline .prose p{margin:.2em 0 .5em}
+.tl-entry .prose ul{margin:.3em 0 0;padding-left:1.2em}.tl-entry .prose li{margin:.25em 0}
 .timeline .gallery{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.timeline .gallery img{height:auto;object-fit:contain;background:var(--soft)}
 
 /* pestañas (Publications) */
